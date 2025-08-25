@@ -2,6 +2,41 @@
 
 Express + MongoDB (Mongoose) API for the Lead Management System.
 
+## Project layout
+
+This repository is a monorepo with two top-level folders:
+
+- `frontend/` — React app (SPA) that consumes this API.
+- `backend/` — Express + Mongoose REST API (this folder).
+
+You can deploy the backend independently by pushing only the `backend/` folder to its own GitHub repository.
+
+## Backend directory overview
+
+Inside `backend/`:
+
+- `app.js` — Entry point. Creates Express app, configures CORS, middleware, routes, and server.
+- `routes/` — Route modules (e.g., `auth.js`). Mounted under `/api/auth` etc.
+- `middleware/` — Custom middleware (e.g., `auth.js` for JWT protect).
+- `models/` — Mongoose models (`User.js`, `Lead.js`) with timestamps (`createdAt`, `updatedAt`).
+- `controllers/` — Place for route handlers if you split logic from routes (optional, scaffolded).
+- `init/seed.js` — Seeding utilities for test data (optional).
+- `utils/` — Helpers (optional, scaffolded).
+- `package.json` — Node metadata and scripts (`npm start`).
+- `.env.example` — Sample environment variables for local/dev and Render.
+- `.gitignore` — Ignores `node_modules/` and `.env`.
+
+## Architecture & implementation (simple)
+
+- **Server**: Express application with JSON parsing, cookie parsing, and CORS.
+- **Security**: JWT-based auth via httpOnly cookies. `protect` middleware guards all lead routes.
+- **Persistence**: MongoDB via Mongoose models:
+  - `User` — for authentication.
+  - `Lead` — lead fields (status, source, score, lead_value, etc.) with `createdAt/updatedAt` timestamps.
+- **Leads API**: Server-side pagination, search, and filtering. Dates filter/sort by `createdAt`.
+- **CORS**: Configurable allowlist using `CORS_ORIGIN` (comma-separated origins). Localhost allowed in dev.
+- **Operational**: Health/test route at `GET /test`.
+
 ## Run locally
 
 1. Copy `.env.example` to `.env` and fill the values.
